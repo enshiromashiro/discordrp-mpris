@@ -196,6 +196,8 @@ class DiscordMpris:
     async def find_active_player(self) -> Optional[Player]:
         active_player = self.active_player
         players = await self.mpris.get_players()
+        players = [p for p in players if p.bus_name == 'foobar2000']
+        #logger.warning("players = {}".format([p.bus_name for p in players]))
 
         # refresh active player (in case it restarted or sth)
         if active_player:
