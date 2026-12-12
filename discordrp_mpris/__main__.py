@@ -13,8 +13,10 @@ from discord_rpc.async_ import (AsyncDiscordRpc, DiscordRpcError, JSON,
 
 from .config import Config
 
-CLIENT_ID = '435587535150907392'
+# enshiromashiro's discord app: https://discord.com/developers/applications/1574112251630059730
+CLIENT_ID = '1574112251630059730'
 PLAYER_ICONS = {
+    'foobar2000': 'foobar2000',
     # Maps player identity name to icon name
     # https://discord.com/developers/applications/435587535150907392/rich-presence/assets
     'Clementine': 'clementine',
