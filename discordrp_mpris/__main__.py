@@ -142,6 +142,11 @@ class DiscordMpris:
         # position should already be an int, but some players (smplayer) return a float
         replacements = self.build_replacements(player, metadata, position, length, state)
 
+        # this means an activity type is 'Listening'
+        # cf. https://discord.com/developers/docs/social-sdk/namespacediscordpp.html#a6c76a8cbbc9270f025fd6854d5558660
+        activity['type'] = 2
+        activity['name'] = "{}".format(replacements['artist'])
+
         # TODO make format configurable
         if replacements['artist']:
             # details_fmt = "{artist} - {title}"
